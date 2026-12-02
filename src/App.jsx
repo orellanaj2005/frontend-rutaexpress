@@ -29,7 +29,7 @@ export default function App() {
         <Route
           path="/shipments"
           element={
-            <ProtectedRoute allowedRoles={['Admin', 'Despachador', 'Cliente']}>
+            <ProtectedRoute allowedRoles={['Admin', 'Operador', 'Cliente']}>
               <Shipments />
             </ProtectedRoute>
           }
@@ -38,7 +38,7 @@ export default function App() {
         <Route
           path="/catalog"
           element={
-            <ProtectedRoute allowedRoles={['Admin', 'Despachador']}>
+            <ProtectedRoute allowedRoles={['Admin', 'Operador']}>
               <Catalog />
             </ProtectedRoute>
           }

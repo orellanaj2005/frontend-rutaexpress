@@ -19,7 +19,7 @@ export default function AppShell({ children }) {
           <nav className="app-nav">
             <NavLink to="/dashboard">Dashboard</NavLink>
             <NavLink to="/shipments">Envíos</NavLink>
-            {roles.some((r) => ['Admin', 'Despachador'].includes(r)) && (
+            {roles.some((r) => ['Admin', 'Operador'].includes(r)) && (
               <NavLink to="/catalog">Catálogo</NavLink>
             )}
              {roles.includes('Admin') && (

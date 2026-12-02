@@ -42,8 +42,8 @@ export default function Shipments() {
       .catch((err) => setError(readErrorMessage(err)));
   }
 
-  const canCreate = hasRole('Cliente') || hasRole('Despachador');
-  const canChangeStatus = hasRole('Despachador') || hasRole('Admin');
+  const canCreate = hasRole('Cliente') || hasRole('Operador');
+  const canChangeStatus = hasRole('Operador') || hasRole('Admin');
 
   return (
     <div className="page">

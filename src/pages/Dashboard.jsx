@@ -6,6 +6,7 @@ import { readErrorMessage } from '../api/httpClient';
 /**
  * Ver Caso RutaExpress, sección 6: "Admin ve KPIs de la red. Despachador ve
  * envíos en bodega y en ruta. Cliente ve sus últimos envíos y estado."
+ * El rol Despachador del caso se llama Operador en Azure AD y en el backend.
  */
 export default function Dashboard() {
   const { hasRole, loading } = useRoles();
@@ -21,7 +22,7 @@ export default function Dashboard() {
     if (loading) return;
     const endpoint = isAdmin
       ? '/api/report/kpis?range=last24h'
-      : '/api/shipments'; // Despachador/Cliente: el BFF filtra por rol qué envíos les devuelve
+      : '/api/shipments'; // Operador/Cliente: el BFF filtra por rol qué envíos les devuelve
 
     api
       .get(endpoint)
